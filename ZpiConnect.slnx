@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ZpiConnect.BusinessLogic/ZpiConnect.BusinessLogic.csproj" />
+    <Project Path="src/ZpiConnect.DataAccess/ZpiConnect.DataAccess.csproj" />
+    <Project Path="src/ZpiConnect.Domain/ZpiConnect.Domain.csproj" />
+    <Project Path="src/ZpiConnect.Web/ZpiConnect.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZpiConnect.FunctionalTests/ZpiConnect.FunctionalTests.csproj" />
+    <Project Path="tests/ZpiConnect.UnitTests/ZpiConnect.UnitTests.csproj" />
+  </Folder>
+</Solution>
