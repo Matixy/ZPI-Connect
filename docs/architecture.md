@@ -223,7 +223,8 @@ ZpiConnect/
 - Schemat bazy danych (`database/init/01_schema.sql`) generowany jest bezpośrednio z relacyjnego modelu bazy danych i wykonywany automatycznie przy starcie czystego kontenera wraz z danymi testowymi (`database/init/02_seed.sql`).
 - Struktura użytkowników i ról oparta jest na słowniku `rola` oraz tabeli łączącej `role_uzytkownikow` (bez osobnych tabel szczegółowych dla ról pracowniczych; jedyną tabelą szczegółową jest `czlonek_zespolu` / encja `TeamMember`).
 - Strategia dziedziczenia materiałów (`material_projektowy` / `fiszka_projektowa` / `plik_projektowy` / `prezentacja_multimedialna`) jest mapowana w `ZpiDbContext` zgodnie z docelowym schematem SQL (bez nadmiarowych tabel dla `ProjectPoster`).
-
+- Wszystkie tabele stosują klucze surogatowe INT IDENTITY i nie przechowują zewnętrznych ID importowych.
+- Nazwy obiektów i komentarze w bazie SQL są w języku angielskim w formacie `snake_case`.
 ---
 
 ## 7. Struktura testów i dokumentacji kodu
