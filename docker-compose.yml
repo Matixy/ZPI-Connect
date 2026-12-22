@@ -12,9 +12,13 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - zpi_postgres_data:/var/lib/postgresql
-      - ./database/init:/docker-entrypoint-initdb.d:ro # connect to the init scripts for database initialization
+      # - ./database/init:/docker-entrypoint-initdb.d:ro # connect to the init scripts for database initialization
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zpi_admin} -d ${POSTGRES_DB:-zpi_connect}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-zpi_admin} -d ${POSTGRES_DB:-zpi_connect}",
+        ]
       interval: 5s
       timeout: 5s
       retries: 10

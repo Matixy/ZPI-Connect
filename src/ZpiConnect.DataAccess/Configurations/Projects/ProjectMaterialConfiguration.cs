@@ -19,8 +19,7 @@ public class ProjectMaterialConfiguration : IEntityTypeConfiguration<ProjectMate
         builder.UseTptMappingStrategy();
         builder.ToTable("project_materials");
 
-        builder.HasKey(m => m.Id)
-            .HasName("pmt_id_pk");
+        builder.HasKey(m => m.Id);
 
         builder.Property(m => m.Id)
             .HasColumnName("id")
