@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql.NameTranslation;
 using ZpiConnect.Domain.Enums;
+using ZpiConnect.DataAccess.Repositories.Interfaces;
+using ZpiConnect.DataAccess.Repositories;
+
 
 namespace ZpiConnect.DataAccess;
 
@@ -26,6 +29,9 @@ public static class DependencyInjection
                 npgsql.MapEnum<InterfaceLanguage>("interface_language", nameTranslator: noTranslation);
                 npgsql.MapEnum<MaterialType>("material_type", nameTranslator: noTranslation);
             }));
+
+        services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<IProjectSummaryRepository, ProjectSummaryRepository>();
 
         return services;
     }
