@@ -14,7 +14,7 @@ namespace ZpiConnect.DataAccess;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Rejestruje kontekst ZpiDbContext z bazą PostgreSQL i mapowaniem typów wyliczeniowych.
+    /// Rejestruje kontekst ZpiDbContext z bazą PostgreSQL, mapowanie typów wyliczeniowych oraz repozytoria.
     /// </summary>
     /// <param name="services">Kolekcja usług aplikacji.</param>
     /// <param name="connectionString">Ciąg połączenia do bazy PostgreSQL.</param>
