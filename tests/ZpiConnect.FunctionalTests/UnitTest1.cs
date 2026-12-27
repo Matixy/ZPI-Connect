@@ -1,4 +1,4 @@
-﻿namespace ZpiConnect.FunctionalTests;
+namespace ZpiConnect.FunctionalTests;
 
 public class UnitTest1
 {

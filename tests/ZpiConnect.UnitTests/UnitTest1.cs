@@ -1,4 +1,4 @@
-﻿namespace ZpiConnect.UnitTests;
+namespace ZpiConnect.UnitTests;
 
 public class UnitTest1
 {
