@@ -23,6 +23,9 @@ public static class DependencyInjection
         services.AddDataAccess(connectionString);
         services.AddScoped<IMaterialDownloadStrategy, ProjectFileDownloadStrategy>();
         services.AddScoped<IMaterialsService, MaterialsService>();
+        services.AddScoped<IMaterialDownloadStrategy, SummaryPdfDownloadStrategy>();
+
+        services.AddSingleton<ISummaryPdfGenerator, SummaryPdfGeneratorService>();
 
         return services;
     }
