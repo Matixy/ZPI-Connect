@@ -1,4 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
+using ZpiConnect.BusinessLogic.Services;
+using ZpiConnect.BusinessLogic.Services.Interfaces;
+using ZpiConnect.BusinessLogic.Services.Strategies;
 using ZpiConnect.DataAccess;
 using ZpiConnect.DataAccess.Seeding;
 
@@ -18,8 +21,8 @@ public static class DependencyInjection
     public static IServiceCollection AddBusinessLogic(this IServiceCollection services, string connectionString)
     {
         services.AddDataAccess(connectionString);
-
-        // Tu w kolejnych etapach zarejestrujemy serwisy (np. IMaterialsService, IProjectSummaryService)
+        services.AddScoped<IMaterialDownloadStrategy, ProjectFileDownloadStrategy>();
+        services.AddScoped<IMaterialsService, MaterialsService>();
 
         return services;
     }
