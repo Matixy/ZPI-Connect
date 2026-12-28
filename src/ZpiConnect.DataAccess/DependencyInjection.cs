@@ -32,6 +32,8 @@ public static class DependencyInjection
 
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IProjectSummaryRepository, ProjectSummaryRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IZpiEditionRepository, ZpiEditionRepository>();
 
         return services;
     }
