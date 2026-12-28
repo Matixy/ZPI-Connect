@@ -11,6 +11,6 @@ public enum OperationStatus
     NotFound,
     /// <summary>Użytkownik nie ma uprawnień do wykonania tej operacji.</summary>
     Forbidden,
-    /// <summary>Przesłane dane nie przeszły walidacji biznesowej.</summary>
+    /// <summary>Przesłane dane nie przeszły walidacji.</summary>
     ValidationFailed
 }
