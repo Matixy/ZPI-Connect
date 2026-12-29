@@ -1,0 +1,112 @@
+@{
+var currentSession = Context.Session.GetUserSession();
+var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+var menuItems = currentSession is not null
+? RoleNavigationProvider.GetSidebarItems(currentSession.PrimaryRole)
+: [];
+var pageTitle = ViewData["Title"] as string ?? Localizer["App_Title"].Value;
+}
+<!DOCTYPE html>
+<html lang="@currentCulture">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle — @Localizer["App_Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+<div class="app-shell">
+    <input type="checkbox" id="nav-drawer-toggle" class="nav-drawer-toggle" aria-label="@Localizer["Nav_OpenMenu"]" />
+
+    <aside class="nav-drawer">
+        <div class="nav-drawer__top">
+            <div class="nav-drawer__brand">@Localizer["App_Title"]</div>
+
+            <nav aria-label="@Localizer["Nav_MainLabel"]" class="nav-list">
+                @foreach (var item in menuItems)
+                {
+                var isActive = !item.IsPlaceholder
+                && string.Equals(currentController, item.Controller, StringComparison.OrdinalIgnoreCase);
+
+                <a asp-controller="@item.Controller"
+                   asp-action="@item.Action"
+                   class="m3-nav-item @(isActive ? "m3-nav-item--active" : "")"
+                   aria-current="@(isActive ? "page" : null)">
+                    <span class="material-symbols-outlined" aria-hidden="true">@item.Icon</span>
+                    <span>@Localizer[item.TitleKey]</span>
+                </a>
+                }
+            </nav>
+        </div>
+
+        @if (currentSession is not null)
+        {
+        <div class="nav-drawer__footer">
+            <div class="user-profile">
+                <div class="user-avatar" aria-hidden="true">@currentSession.Initials</div>
+                <div class="user-profile__info">
+                    <span class="user-profile__name">@currentSession.FullName</span>
+                    <span class="user-profile__role">@Localizer[$"Role_{currentSession.PrimaryRole}"]</span>
+                </div>
+            </div>
+
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                <button type="submit" class="m3-btn m3-btn--danger-text">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span>@Localizer["Auth_Logout"]</span>
+                </button>
+            </form>
+        </div>
+        }
+    </aside>
+
+    <label for="nav-drawer-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+    <div class="main-column">
+        <header class="topbar">
+            <div class="topbar__left">
+                <label for="nav-drawer-toggle" class="menu-toggle-btn" aria-label="@Localizer["Nav_OpenMenu"]">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="topbar__title">@pageTitle</span>
+            </div>
+
+            <div class="lang-switcher" role="group" aria-label="@Localizer["Lang_SelectLabel"]">
+                <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="lang-switcher__form">
+                    <input type="hidden" name="culture" value="pl" />
+                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                    <button type="submit"
+                            class="lang-switcher__btn @(currentCulture == "pl" ? "lang-switcher__btn--active" : "")"
+                            aria-pressed="@(currentCulture == "pl" ? "true" : "false")">PL</button>
+                </form>
+                <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="lang-switcher__form">
+                    <input type="hidden" name="culture" value="en" />
+                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                    <button type="submit"
+                            class="lang-switcher__btn @(currentCulture == "en" ? "lang-switcher__btn--active" : "")"
+                            aria-pressed="@(currentCulture == "en" ? "true" : "false")">EN</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="main-content container-fluid p-3 p-lg-4">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+<partial name="_Snackbar" />
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

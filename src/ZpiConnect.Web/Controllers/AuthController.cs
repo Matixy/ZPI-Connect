@@ -63,8 +63,7 @@ public class AuthController : Controller
             return LocalRedirect(returnUrl);
         }
 
-        // TODO [T-5]: Po dodaniu HomeController zmienić na RedirectToAction("Index", "Home").
-        return RedirectToAction(nameof(MockLogin));
+        return RedirectToAction("Index", "Home");
     }
 
     /// <summary>

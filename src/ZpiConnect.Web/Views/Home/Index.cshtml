@@ -1,0 +1,42 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = Localizer["Nav_Dashboard"].Value;
+}
+
+<div class="d-flex flex-column gap-1 mb-4">
+    <h1 class="page-header__title">@Localizer["Dashboard_Welcome"]</h1>
+    <p class="page-header__subtitle tabular-nums">
+        @if (!string.IsNullOrWhiteSpace(Model.ActiveAcademicYear) && !string.IsNullOrWhiteSpace(Model.FormattedMaterialsDeadline))
+        {
+            @string.Format(Localizer["Dashboard_Subtitle"].Value, Model.ActiveAcademicYear, Model.FormattedMaterialsDeadline)
+        }
+        else
+        {
+            @Localizer["Dashboard_NoEdition"]
+        }
+    </p>
+</div>
+
+<section aria-label="@Localizer["Dashboard_ShortcutsLabel"]" class="row row-cols-1 row-cols-md-2 g-4">
+    @foreach (var card in Model.Cards)
+    {
+        <div class="col">
+            <article class="m3-card h-100">
+                <div class="d-flex flex-column gap-2">
+                    <h2 class="m3-card__title">@Localizer[card.TitleKey]</h2>
+                    @if (!string.IsNullOrWhiteSpace(card.DescriptionKey))
+                    {
+                        <p class="m3-card__desc">@Localizer[card.DescriptionKey]</p>
+                    }
+                </div>
+                <footer class="m3-card__footer">
+                    <a asp-controller="@card.Controller"
+                       asp-action="@card.Action"
+                       class="m3-btn @(card.IsPrimary ? "m3-btn--filled" : "m3-btn--outlined")">
+                        @Localizer[card.ButtonKey]
+                    </a>
+                </footer>
+            </article>
+        </div>
+    }
+</section>

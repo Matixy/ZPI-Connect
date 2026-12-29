@@ -1,0 +1,17 @@
+@{
+    var successMessage = TempData["SnackbarMessage"] as string;
+    var errorMessage = TempData["SnackbarError"] as string;
+    var hasError = !string.IsNullOrWhiteSpace(errorMessage);
+    var message = hasError ? errorMessage : successMessage;
+}
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="snackbar-wrap">
+        <input type="checkbox" id="snackbar-dismiss" class="snackbar__toggle" />
+        <div class="snackbar @(hasError ? "snackbar--error" : "snackbar--success")" role="status" aria-live="polite">
+            <span class="material-symbols-outlined" aria-hidden="true">@(hasError ? "error" : "check_circle")</span>
+            <span class="snackbar__text">@message</span>
+            <label for="snackbar-dismiss" class="snackbar__action">@Localizer["Common_Understand"]</label>
+        </div>
+    </div>
+}
