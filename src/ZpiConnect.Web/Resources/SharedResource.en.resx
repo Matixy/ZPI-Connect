@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="App_Title" xml:space="preserve"><value>ZPI Connect</value></data>
+    <data name="Auth_Title" xml:space="preserve"><value>Mock SSO Sign-In</value></data>
+    <data name="Auth_Subtitle" xml:space="preserve"><value>Select a predefined test account to start a session in the chosen role.</value></data>
+    <data name="Auth_CurrentSession" xml:space="preserve"><value>Active session</value></data>
+    <data name="Auth_SignIn" xml:space="preserve"><value>Sign in</value></data>
+    <data name="Auth_Logout" xml:space="preserve"><value>Sign out</value></data>
+    <data name="Auth_InvalidAccount" xml:space="preserve"><value>Unable to sign in to the selected account.</value></data>
+    <data name="Auth_SignedInSuccess" xml:space="preserve"><value>Signed in as {0}.</value></data>
+    <data name="Auth_SignedOutSuccess" xml:space="preserve"><value>Signed out from the test session.</value></data>
+    <data name="Role_ZpiOrganizer" xml:space="preserve"><value>ZPI Organizer</value></data>
+    <data name="Role_Supervisor" xml:space="preserve"><value>Supervisor</value></data>
+    <data name="Role_CommissionChair" xml:space="preserve"><value>Commission Chair</value></data>
+    <data name="Role_CommissionMember" xml:space="preserve"><value>Commission Member</value></data>
+    <data name="Role_TeamMember" xml:space="preserve"><value>Team Member</value></data>
+    <data name="Role_EnrollmentCoordinator" xml:space="preserve"><value>Enrollment Coordinator</value></data>
+    <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+    <data name="Nav_Editions" xml:space="preserve"><value>ZPI Editions</value></data>
+    <data name="Nav_Schedule" xml:space="preserve"><value>Schedule</value></data>
+    <data name="Nav_Materials" xml:space="preserve"><value>Project materials</value></data>
+    <data name="Nav_FileFormats" xml:space="preserve"><value>File formats</value></data>
+    <data name="Nav_Criteria" xml:space="preserve"><value>Grading criteria</value></data>
+    <data name="Nav_PartialGrades" xml:space="preserve"><value>Partial grades</value></data>
+    <data name="Nav_FinalGrades" xml:space="preserve"><value>Final grades</value></data>
+    <data name="Nav_Grades" xml:space="preserve"><value>Grades</value></data>
+    <data name="Nav_Report" xml:space="preserve"><value>Final report</value></data>
+    <data name="Nav_Chat" xml:space="preserve"><value>Chat</value></data>
+    <data name="Nav_Gallery" xml:space="preserve"><value>Project gallery</value></data>
+    <data name="Common_Back" xml:space="preserve"><value>Back</value></data>
+    <data name="Common_Understand" xml:space="preserve"><value>Got it</value></data>
+    <data name="Error_NotFoundTitle" xml:space="preserve"><value>Page unavailable</value></data>
+    <data name="Error_NotFoundMessage" xml:space="preserve"><value>The requested page does not exist or this feature is outside the prototype scope.</value></data>
+</root>

@@ -1,18 +1,46 @@
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using ZpiConnect.BusinessLogic;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Rejestracja MVC
-builder.Services.AddControllersWithViews();
+// Lokalizacja PL / EN (zasoby w Resources/SharedResource*.resx)
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+// Rejestracja MVC wraz ze wsparciem lokalizacji widoków i adnotacji
+builder.Services
+    .AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
+
+// Sesja HTTP na potrzeby Mock SSO
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromHours(8);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 // Odczyt ciągu połączenia i rejestracja warstw BusinessLogic + DataAccess
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Brak ciągu połączenia DefaultConnection w konfiguracji.");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Brak ciągu połączenia DefaultConnection w konfiguracji.");
 builder.Services.AddBusinessLogic(connectionString);
 
 var app = builder.Build();
 
 // Automatyczne wykonanie migracji EF Core oraz seedera przy uruchomieniu
 await app.Services.InitializeApplicationDatabaseAsync();
+
+// Konfiguracja kultur PL (domyślna) oraz EN z cookie jako pierwszym źródłem
+var supportedCultures = new[] { new CultureInfo("pl"), new CultureInfo("en") };
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("pl"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+    RequestCultureProviders = [new CookieRequestCultureProvider()]
+};
 
 if (!app.Environment.IsDevelopment())
 {
@@ -21,7 +49,9 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization(localizationOptions);
 app.UseRouting();
+app.UseSession();
 app.UseAuthorization();
 
 app.MapStaticAssets();
