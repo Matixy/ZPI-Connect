@@ -43,4 +43,51 @@
     <data name="Common_Understand" xml:space="preserve"><value>Rozumiem</value></data>
     <data name="Error_NotFoundTitle" xml:space="preserve"><value>Strona nie jest dostępna</value></data>
     <data name="Error_NotFoundMessage" xml:space="preserve"><value>Żądana strona nie istnieje lub dana funkcjonalność znajduje się poza zakresem prototypu.</value></data>
+    <data name="Nav_MainLabel" xml:space="preserve"><value>Nawigacja główna</value></data>
+    <data name="Nav_OpenMenu" xml:space="preserve"><value>Otwórz menu</value></data>
+    <data name="Lang_SelectLabel" xml:space="preserve"><value>Wybór języka</value></data>
+    <data name="Dashboard_Welcome" xml:space="preserve"><value>Witamy w ZPI Connect</value></data>
+    <data name="Dashboard_Subtitle" xml:space="preserve"><value>Rok akademicki: {0} | Termin graniczny materiałów: {1}</value></data>
+    <data name="Dashboard_NoEdition" xml:space="preserve"><value>Brak zdefiniowanej edycji ZPI w systemie.</value></data>
+    <data name="Dashboard_ShortcutsLabel" xml:space="preserve"><value>Skróty modułów</value></data>
+    <data name="Card_Editions_Title" xml:space="preserve"><value>Edycje ZPI</value></data>
+    <data name="Card_Editions_Desc" xml:space="preserve"><value>Wyświetl informacje poprzednich edycji lub utwórz i zarządzaj obecną edycją ZPI.</value></data>
+    <data name="Card_Editions_Btn" xml:space="preserve"><value>Zarządzaj edycjami ZPI</value></data>
+    <data name="Card_FileFormats_Title" xml:space="preserve"><value>Formaty plików</value></data>
+    <data name="Card_FileFormats_Desc" xml:space="preserve"><value>Zarządzaj formatami plików dla określonych materiałów projektowych.</value></data>
+    <data name="Card_FileFormats_Btn" xml:space="preserve"><value>Zarządzaj formatami plików</value></data>
+    <data name="Card_Criteria_Title" xml:space="preserve"><value>Kryteria oceny</value></data>
+    <data name="Card_Criteria_Org_Desc" xml:space="preserve"><value>Zarządzaj kryteriami, jakim podlegają materiały projektowe dla obecnej edycji ZPI.</value></data>
+    <data name="Card_Criteria_Org_Btn" xml:space="preserve"><value>Zarządzaj kryteriami oceny</value></data>
+    <data name="Card_Criteria_Jury_Desc" xml:space="preserve"><value>Podgląd kryteriów dla ocen cząstkowych.</value></data>
+    <data name="Card_Criteria_Jury_Btn" xml:space="preserve"><value>Otwórz kryteria oceny</value></data>
+    <data name="Card_Schedule_Title" xml:space="preserve"><value>ZPI-Day Harmonogram</value></data>
+    <data name="Card_Schedule_Org_Desc" xml:space="preserve"><value>Przeglądaj i zarządzaj harmonogramem dla obecnej edycji ZPI.</value></data>
+    <data name="Card_Schedule_Org_Btn" xml:space="preserve"><value>Otwórz harmonogram wydarzenia</value></data>
+    <data name="Card_Schedule_User_Desc" xml:space="preserve"><value>Sprawdź przypisane terminy pokazów, sale oraz skład komisji.</value></data>
+    <data name="Card_Schedule_Open_Btn" xml:space="preserve"><value>Otwórz harmonogram</value></data>
+    <data name="Card_Report_Title" xml:space="preserve"><value>Raport końcowy</value></data>
+    <data name="Card_Report_Desc" xml:space="preserve"><value>Wygeneruj raport podsumowujący obecną edycję dla koordynatora przedmiotu.</value></data>
+    <data name="Card_Report_Btn" xml:space="preserve"><value>Wygeneruj raport końcowy</value></data>
+    <data name="Card_Materials_Title" xml:space="preserve"><value>Materiały projektowe</value></data>
+    <data name="Card_Materials_Student_Desc" xml:space="preserve"><value>Przeglądaj i edytuj materiały projektowe swojego zespołu.</value></data>
+    <data name="Card_Materials_Staff_Desc" xml:space="preserve"><value>Przeglądaj i pobieraj materiały przypisanych projektów.</value></data>
+    <data name="Card_Materials_Btn" xml:space="preserve"><value>Przeglądaj materiały projektowe</value></data>
+    <data name="Card_Grades_Title" xml:space="preserve"><value>Oceny</value></data>
+    <data name="Card_Grades_Student_Desc" xml:space="preserve"><value>Podgląd oceny końcowej oraz uzasadnień komisji dla zespołu.</value></data>
+    <data name="Card_Grades_Supervisor_Desc" xml:space="preserve"><value>Zatwierdzone oceny końcowe nadzorowanych zespołów.</value></data>
+    <data name="Card_Grades_Btn" xml:space="preserve"><value>Otwórz oceny</value></data>
+    <data name="Card_PartialGrades_Title" xml:space="preserve"><value>Oceny cząstkowe</value></data>
+    <data name="Card_PartialGrades_Desc" xml:space="preserve"><value>Oceny cząstkowe przypisanych zespołów.</value></data>
+    <data name="Card_PartialGrades_Btn" xml:space="preserve"><value>Otwórz oceny cząstkowe</value></data>
+    <data name="Card_FinalGrades_Title" xml:space="preserve"><value>Oceny końcowe</value></data>
+    <data name="Card_FinalGrades_Desc" xml:space="preserve"><value>Weryfikacja i zatwierdzanie ocen końcowych zespołów.</value></data>
+    <data name="Card_FinalGrades_Btn" xml:space="preserve"><value>Otwórz oceny końcowe</value></data>
+    <data name="Card_Chat_Title" xml:space="preserve"><value>Czat</value></data>
+    <data name="Card_Chat_Student_Desc" xml:space="preserve"><value>Komunikacja robocza zespołu z opiekunem.</value></data>
+    <data name="Card_Chat_Supervisor_Desc" xml:space="preserve"><value>Czaty grupowe nadzorowanych zespołów.</value></data>
+    <data name="Card_Chat_Btn" xml:space="preserve"><value>Otwórz czat</value></data>
+    <data name="Error_CodeLabel" xml:space="preserve"><value>HTTP {0}</value></data>
+    <data name="Error_ForbiddenTitle" xml:space="preserve"><value>Brak uprawnień</value></data>
+    <data name="Error_ForbiddenMessage" xml:space="preserve"><value>Twoja aktualna rola nie posiada dostępu do tego widoku.</value></data>
 </root>

@@ -49,6 +49,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/Errors/HttpError", "?code={0}"); // podpiecie oblugi błędów 404 i 403
 app.UseRequestLocalization(localizationOptions);
 app.UseRouting();
 app.UseSession();

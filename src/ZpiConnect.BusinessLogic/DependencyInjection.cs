@@ -25,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<IMaterialsService, MaterialsService>();
         services.AddScoped<IMaterialDownloadStrategy, SummaryPdfDownloadStrategy>();
         services.AddScoped<IMockAuthService, MockAuthService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         services.AddSingleton<ISummaryPdfGenerator, SummaryPdfGeneratorService>();
 

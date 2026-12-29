@@ -1,90 +1,65 @@
 @model List<MockAccountDto>
 @{
-    Layout = null;
-    var currentSession = ViewBag.CurrentSession as UserSessionDto;
-    var returnUrl = ViewBag.ReturnUrl as string;
-    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-    var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+Layout = "_AuthLayout";
+ViewData["Title"] = Localizer["Auth_Title"].Value;
+var currentSession = ViewBag.CurrentSession as UserSessionDto;
+var returnUrl = ViewBag.ReturnUrl as string;
+var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
 }
-<!DOCTYPE html>
-<html lang="@currentCulture">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@Localizer["Auth_Title"] — @Localizer["App_Title"]</title>
-    <style>
-        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #f5f7fa; color: #1c1e21; }
-        .container { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #d9dfe7; border-radius: 12px; padding: 24px; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
-        .lang form { display: inline; }
-        .lang button { padding: 6px 12px; border: 1px solid #c6ced8; background: #fff; border-radius: 999px; cursor: pointer; }
-        .lang button.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-        .banner { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; background: #e8f5e9; border: 1px solid #a5d6a7; }
-        .banner.error { background: #ffebee; border-color: #ef9a9a; }
-        .session { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 20px; background: #f8fafc; }
-        .account { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; }
-        .meta { font-size: 0.9rem; color: #475569; }
-        .btn-primary { padding: 8px 16px; border-radius: 999px; border: none; background: #1e3a8a; color: #fff; cursor: pointer; }
-        .btn-outlined { padding: 8px 16px; border-radius: 999px; border: 1px solid #94a3b8; background: #fff; color: #1e293b; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="topbar">
-            <div>
-                <h1 style="margin: 0 0 4px 0;">@Localizer["Auth_Title"]</h1>
-                <div class="meta">@Localizer["Auth_Subtitle"]</div>
-            </div>
-            <div class="lang">
-                <form asp-controller="Localization" asp-action="SetLanguage" method="post">
-                    <input type="hidden" name="culture" value="pl" />
-                    <input type="hidden" name="returnUrl" value="@currentUrl" />
-                    <button type="submit" class="@(currentCulture == "pl" ? "active" : "")">PL</button>
-                </form>
-                <form asp-controller="Localization" asp-action="SetLanguage" method="post">
-                    <input type="hidden" name="culture" value="en" />
-                    <input type="hidden" name="returnUrl" value="@currentUrl" />
-                    <button type="submit" class="@(currentCulture == "en" ? "active" : "")">EN</button>
-                </form>
-            </div>
+
+<section class="auth-card">
+    <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="auth-card__title">@Localizer["Auth_Title"]</h1>
+            <p class="auth-card__subtitle">@Localizer["Auth_Subtitle"]</p>
         </div>
 
-        @if (TempData["SnackbarMessage"] is string msg)
-        {
-            <div class="banner">@msg</div>
-        }
-        @if (TempData["SnackbarError"] is string err)
-        {
-            <div class="banner error">@err</div>
-        }
+        <div class="lang-switcher" role="group" aria-label="@Localizer["Lang_SelectLabel"]">
+            <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="lang-switcher__form">
+                <input type="hidden" name="culture" value="pl" />
+                <input type="hidden" name="returnUrl" value="@currentUrl" />
+                <button type="submit"
+                        class="lang-switcher__btn @(currentCulture == "pl" ? "lang-switcher__btn--active" : "")"
+                        aria-pressed="@(currentCulture == "pl" ? "true" : "false")">PL</button>
+            </form>
+            <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="lang-switcher__form">
+                <input type="hidden" name="culture" value="en" />
+                <input type="hidden" name="returnUrl" value="@currentUrl" />
+                <button type="submit"
+                        class="lang-switcher__btn @(currentCulture == "en" ? "lang-switcher__btn--active" : "")"
+                        aria-pressed="@(currentCulture == "en" ? "true" : "false")">EN</button>
+            </form>
+        </div>
+    </header>
 
-        @if (currentSession is not null)
-        {
-            <div class="session">
-                <div>
-                    <strong>@Localizer["Auth_CurrentSession"]:</strong>
-                    @currentSession.FullName (@Localizer[$"Role_{currentSession.PrimaryRole}"]) — @currentSession.Email
-                </div>
-                <form asp-controller="Auth" asp-action="Logout" method="post">
-                    <button type="submit" class="btn-outlined">@Localizer["Auth_Logout"]</button>
-                </form>
-            </div>
-        }
+    @if (currentSession is not null)
+    {
+    <div class="session-box d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <strong>@Localizer["Auth_CurrentSession"]:</strong>
+            @currentSession.FullName (@Localizer[$"Role_{currentSession.PrimaryRole}"]) — @currentSession.Email
+        </div>
+        <form asp-controller="Auth" asp-action="Logout" method="post">
+            <button type="submit" class="m3-btn m3-btn--outlined">@Localizer["Auth_Logout"]</button>
+        </form>
+    </div>
+    }
 
+    <div class="d-flex flex-column gap-2">
         @foreach (var account in Model)
         {
-            <div class="account">
-                <div>
-                    <strong>@account.FullName</strong>
-                    <div class="meta">@Localizer[$"Role_{account.RoleName}"] · @account.Email</div>
-                </div>
-                <form asp-controller="Auth" asp-action="MockLogin" method="post">
-                    <input type="hidden" name="userId" value="@account.UserId" />
-                    <input type="hidden" name="returnUrl" value="@returnUrl" />
-                    <button type="submit" class="btn-primary">@Localizer["Auth_SignIn"]</button>
-                </form>
+        <article class="account-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-column">
+                <span class="account-item__name">@account.FullName</span>
+                <span class="account-item__meta">@Localizer[$"Role_{account.RoleName}"] · @account.Email</span>
             </div>
+            <form asp-controller="Auth" asp-action="MockLogin" method="post">
+                <input type="hidden" name="userId" value="@account.UserId" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" class="m3-btn m3-btn--filled">@Localizer["Auth_SignIn"]</button>
+            </form>
+        </article>
         }
     </div>
-</body>
-</html>
+</section>

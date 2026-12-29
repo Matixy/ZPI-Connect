@@ -43,4 +43,51 @@
     <data name="Common_Understand" xml:space="preserve"><value>Got it</value></data>
     <data name="Error_NotFoundTitle" xml:space="preserve"><value>Page unavailable</value></data>
     <data name="Error_NotFoundMessage" xml:space="preserve"><value>The requested page does not exist or this feature is outside the prototype scope.</value></data>
+    <data name="Nav_MainLabel" xml:space="preserve"><value>Main navigation</value></data>
+    <data name="Nav_OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+    <data name="Lang_SelectLabel" xml:space="preserve"><value>Language selection</value></data>
+    <data name="Dashboard_Welcome" xml:space="preserve"><value>Welcome to ZPI Connect</value></data>
+    <data name="Dashboard_Subtitle" xml:space="preserve"><value>Academic year: {0} | Materials deadline: {1}</value></data>
+    <data name="Dashboard_NoEdition" xml:space="preserve"><value>No ZPI edition is currently defined in the system.</value></data>
+    <data name="Dashboard_ShortcutsLabel" xml:space="preserve"><value>Module shortcuts</value></data>
+    <data name="Card_Editions_Title" xml:space="preserve"><value>ZPI Editions</value></data>
+    <data name="Card_Editions_Desc" xml:space="preserve"><value>View previous editions or create and manage the current ZPI edition.</value></data>
+    <data name="Card_Editions_Btn" xml:space="preserve"><value>Manage ZPI editions</value></data>
+    <data name="Card_FileFormats_Title" xml:space="preserve"><value>File formats</value></data>
+    <data name="Card_FileFormats_Desc" xml:space="preserve"><value>Manage allowed file formats for project materials.</value></data>
+    <data name="Card_FileFormats_Btn" xml:space="preserve"><value>Manage file formats</value></data>
+    <data name="Card_Criteria_Title" xml:space="preserve"><value>Grading criteria</value></data>
+    <data name="Card_Criteria_Org_Desc" xml:space="preserve"><value>Manage evaluation criteria for the current ZPI edition.</value></data>
+    <data name="Card_Criteria_Org_Btn" xml:space="preserve"><value>Manage grading criteria</value></data>
+    <data name="Card_Criteria_Jury_Desc" xml:space="preserve"><value>View evaluation criteria for partial grades.</value></data>
+    <data name="Card_Criteria_Jury_Btn" xml:space="preserve"><value>Open grading criteria</value></data>
+    <data name="Card_Schedule_Title" xml:space="preserve"><value>ZPI-Day Schedule</value></data>
+    <data name="Card_Schedule_Org_Desc" xml:space="preserve"><value>View and manage the schedule for the current ZPI edition.</value></data>
+    <data name="Card_Schedule_Org_Btn" xml:space="preserve"><value>Open event schedule</value></data>
+    <data name="Card_Schedule_User_Desc" xml:space="preserve"><value>Check assigned presentation slots, rooms, and jury members.</value></data>
+    <data name="Card_Schedule_Open_Btn" xml:space="preserve"><value>Open schedule</value></data>
+    <data name="Card_Report_Title" xml:space="preserve"><value>Final report</value></data>
+    <data name="Card_Report_Desc" xml:space="preserve"><value>Generate a summary report for the course coordinator.</value></data>
+    <data name="Card_Report_Btn" xml:space="preserve"><value>Generate final report</value></data>
+    <data name="Card_Materials_Title" xml:space="preserve"><value>Project materials</value></data>
+    <data name="Card_Materials_Student_Desc" xml:space="preserve"><value>Browse and edit your team's project materials.</value></data>
+    <data name="Card_Materials_Staff_Desc" xml:space="preserve"><value>Browse and download materials for assigned projects.</value></data>
+    <data name="Card_Materials_Btn" xml:space="preserve"><value>Browse project materials</value></data>
+    <data name="Card_Grades_Title" xml:space="preserve"><value>Grades</value></data>
+    <data name="Card_Grades_Student_Desc" xml:space="preserve"><value>View your team's final grade and jury feedback.</value></data>
+    <data name="Card_Grades_Supervisor_Desc" xml:space="preserve"><value>Approved final grades for supervised teams.</value></data>
+    <data name="Card_Grades_Btn" xml:space="preserve"><value>Open grades</value></data>
+    <data name="Card_PartialGrades_Title" xml:space="preserve"><value>Partial grades</value></data>
+    <data name="Card_PartialGrades_Desc" xml:space="preserve"><value>Partial grades for assigned teams.</value></data>
+    <data name="Card_PartialGrades_Btn" xml:space="preserve"><value>Open partial grades</value></data>
+    <data name="Card_FinalGrades_Title" xml:space="preserve"><value>Final grades</value></data>
+    <data name="Card_FinalGrades_Desc" xml:space="preserve"><value>Review and approve teams' final grades.</value></data>
+    <data name="Card_FinalGrades_Btn" xml:space="preserve"><value>Open final grades</value></data>
+    <data name="Card_Chat_Title" xml:space="preserve"><value>Chat</value></data>
+    <data name="Card_Chat_Student_Desc" xml:space="preserve"><value>Team communication with the supervisor.</value></data>
+    <data name="Card_Chat_Supervisor_Desc" xml:space="preserve"><value>Group chats of supervised teams.</value></data>
+    <data name="Card_Chat_Btn" xml:space="preserve"><value>Open chat</value></data>
+    <data name="Error_CodeLabel" xml:space="preserve"><value>HTTP {0}</value></data>
+    <data name="Error_ForbiddenTitle" xml:space="preserve"><value>Access denied</value></data>
+    <data name="Error_ForbiddenMessage" xml:space="preserve"><value>Your current role does not have access to this view.</value></data>
 </root>

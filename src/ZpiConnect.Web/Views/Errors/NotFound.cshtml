@@ -1,0 +1,24 @@
+@{
+var hasSession = ViewData["HasSession"] as bool? ?? false;
+var isForbidden = ViewData["IsForbidden"] as bool? ?? false;
+var errorCode = ViewData["ErrorCode"] as int? ?? 404;
+Layout = hasSession ? "_Layout" : "_AuthLayout";
+ViewData["Title"] = isForbidden ? Localizer["Error_ForbiddenTitle"].Value : Localizer["Error_NotFoundTitle"].Value;
+}
+
+<div class="d-flex align-items-center justify-content-center py-5">
+    <article class="error-card d-flex flex-column align-items-center text-center gap-3">
+        <span class="error-card__code tabular-nums">@string.Format(Localizer["Error_CodeLabel"].Value, errorCode)</span>
+        <span class="material-symbols-outlined" aria-hidden="true">@(isForbidden ? "lock" : "explore_off")</span>
+        <h1 class="error-card__title">@(isForbidden ? Localizer["Error_ForbiddenTitle"] : Localizer["Error_NotFoundTitle"])</h1>
+        <p class="error-card__message">@(isForbidden ? Localizer["Error_ForbiddenMessage"] : Localizer["Error_NotFoundMessage"])</p>
+        <div class="pt-2">
+            <a asp-controller="@(hasSession ? "Home" : "Auth")"
+               asp-action="@(hasSession ? "Index" : "MockLogin")"
+               class="m3-btn m3-btn--filled">
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                <span>@Localizer["Common_Back"]</span>
+            </a>
+        </div>
+    </article>
+</div>
