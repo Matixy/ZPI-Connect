@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using ZpiConnect.BusinessLogic.DTOs.Common;
 using ZpiConnect.BusinessLogic.DTOs.Editions;
 using ZpiConnect.BusinessLogic.Services.Interfaces;
@@ -8,38 +9,21 @@ using ZpiConnect.Domain.Entities.Events;
 namespace ZpiConnect.BusinessLogic.Services;
 
 /// <summary>
-/// Serwis realizujący logikę biznesową przpadku użycia CRU edycja ZPI.
+/// Implementacja logiki biznesowej dla przypadku użycia CRU edycja ZPI.
 /// </summary>
-public class ZpiEditionService : IZpiEditionService
+public partial class ZpiEditionService : IZpiEditionService
 {
     private const int MaxAcademicYearLength = 32;
-
     private static readonly TimeZoneInfo PolandTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Warsaw");
-
-    /// <summary>
-    /// Akceptowalne formaty dat zapewniające integralność niezależnie od regionu / kultury przeglądarki.
-    /// </summary>
-    private static readonly string[] AcceptedDateFormats =
-    [
-        "yyyy-MM-dd HH:mm",
-        "yyyy-MM-dd H:mm",
-        "yyyy-MM-ddTHH:mm",
-        "yyyy-MM-dd HH:mm:ss",
-        "yyyy-MM-ddTHH:mm:ss",
-        "dd.MM.yyyy HH:mm",
-        "dd.MM.yyyy H:mm",
-        "dd-MM-yyyy HH:mm",
-        "dd/MM/yyyy HH:mm"
-    ];
 
     private readonly IZpiEditionRepository _editionRepository;
     private readonly TimeProvider _timeProvider;
 
     /// <summary>
-    /// Konstruktor który tworzy instancję serwisu edycji ZPI.
+    /// Tworzy instancję serwisu edycji ZPI.
     /// </summary>
     /// <param name="editionRepository">Repozytorium edycji ZPI.</param>
-    /// <param name="timeProvider">Dostawca bieżącego czasu UTC (ułatwiający testy jednostkowe)</param>
+    /// <param name="timeProvider">Dostawca bieżącego czasu UTC.</param>
     public ZpiEditionService(IZpiEditionRepository editionRepository, TimeProvider timeProvider)
     {
         _editionRepository = editionRepository;
@@ -59,16 +43,12 @@ public class ZpiEditionService : IZpiEditionService
     public async Task<OperationResult<ZpiEditionViewDto>> GetEditionForEditAsync(int id)
     {
         var edition = await _editionRepository.GetByIdAsync(id);
-
-        // brak edycji zpi do edycji
         if (edition is null)
         {
             return OperationResult<ZpiEditionViewDto>.NotFound(EditionErrorKeys.NOT_FOUND);
         }
 
         var nowUtc = _timeProvider.GetUtcNow();
-
-        // edycja archiwalna
         if (!IsEditable(edition, nowUtc))
         {
             return OperationResult<ZpiEditionViewDto>.Forbidden(EditionErrorKeys.ARCHIVED_READ_ONLY);
@@ -83,7 +63,7 @@ public class ZpiEditionService : IZpiEditionService
         var fieldErrors = new Dictionary<string, string>();
         var academicYear = dto.AcademicYear?.Trim() ?? string.Empty;
 
-        // walidacja roku akademickiego
+        // 1. Walidacja formatu RRRR/(RRRR+1), długości i unikalności roku akademickiego
         if (string.IsNullOrWhiteSpace(academicYear))
         {
             fieldErrors[nameof(dto.AcademicYear)] = EditionErrorKeys.ACADEMIC_YEAR_REQUIRED;
@@ -92,97 +72,104 @@ public class ZpiEditionService : IZpiEditionService
         {
             fieldErrors[nameof(dto.AcademicYear)] = EditionErrorKeys.ACADEMIC_YEAR_TOO_LONG;
         }
+        else if (!IsValidAcademicYear(academicYear))
+        {
+            fieldErrors[nameof(dto.AcademicYear)] = EditionErrorKeys.ACADEMIC_YEAR_INVALID_FORMAT;
+        }
         else if (await _editionRepository.ExistsByAcademicYearAsync(academicYear))
         {
             fieldErrors[nameof(dto.AcademicYear)] = EditionErrorKeys.ACADEMIC_YEAR_DUPLICATE;
         }
 
-        // walidacja terminow granicznych
+        // 2. Walidacja obu terminów granicznych
         var (materialsUtc, gradesUtc) = ValidateDeadlines(
             dto.MaterialsDeadline,
             dto.GradesDeadline,
             fieldErrors);
 
-        // wykryto bledy
         if (fieldErrors.Count > 0)
         {
-            return ZpiEditionSaveResult.ValidationFailed(fieldErrors); // zwrocenie obiektu niepowodzenia
+            return ZpiEditionSaveResult.ValidationFailed(fieldErrors);
         }
 
-        var edition = new ZpiEdition // stworzenie nowej edycji zpi
+        var edition = new ZpiEdition
         {
             AcademicYear = academicYear,
             MaterialsDeadline = materialsUtc!.Value,
-            GradesDeadline = gradesUtc!.Value,
+            GradesDeadline = gradesUtc!.Value
         };
 
-        // dodanie edycji zpi
         await _editionRepository.AddAsync(edition);
         await _editionRepository.SaveChangesAsync();
 
         var nowUtc = _timeProvider.GetUtcNow();
-        return ZpiEditionSaveResult.Ok(MapToViewDto(edition, nowUtc)); // zwrocenie obiektu powodzenia operacji
+        return ZpiEditionSaveResult.Ok(MapToViewDto(edition, nowUtc));
     }
 
     /// <inheritdoc />
     public async Task<ZpiEditionSaveResult> UpdateEditionAsync(ZpiEditionUpdateDto dto)
     {
         var edition = await _editionRepository.GetByIdAsync(dto.Id);
-
-        // brak wyszukiwaniej edycji
         if (edition is null)
         {
             return ZpiEditionSaveResult.NotFound(EditionErrorKeys.NOT_FOUND);
         }
 
         var nowUtc = _timeProvider.GetUtcNow();
-
-        // edycja archiwalna- nie mozna jej edytowac
         if (!IsEditable(edition, nowUtc))
         {
             return ZpiEditionSaveResult.Forbidden(EditionErrorKeys.ARCHIVED_READ_ONLY);
         }
 
-        // walidacja terminow granicznych
         var fieldErrors = new Dictionary<string, string>();
         var (materialsUtc, gradesUtc) = ValidateDeadlines(
             dto.MaterialsDeadline,
             dto.GradesDeadline,
             fieldErrors);
 
-        // wykryto bledy podczas walidacji
         if (fieldErrors.Count > 0)
         {
-            return ZpiEditionSaveResult.ValidationFailed(fieldErrors); // zwrocenie obiektu niepowodzenia operacji
+            return ZpiEditionSaveResult.ValidationFailed(fieldErrors);
         }
 
-        //
         edition.MaterialsDeadline = materialsUtc!.Value;
         edition.GradesDeadline = gradesUtc!.Value;
 
-        // zapisanie zmian w bazie danych
         _editionRepository.Update(edition);
         await _editionRepository.SaveChangesAsync();
 
         return ZpiEditionSaveResult.Ok(MapToViewDto(edition, nowUtc));
     }
 
-    // prywatne metody pomocnicze
+    private static bool IsValidAcademicYear(string academicYear)
+    {
+        var match = AcademicYearRegex().Match(academicYear);
+        if (!match.Success)
+        {
+            return false;
+        }
+
+        var startYear = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
+        var endYear = int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture);
+        return endYear == startYear + 1;
+    }
+
+    [GeneratedRegex(@"^(\d{4})/(\d{4})$")]
+    private static partial Regex AcademicYearRegex();
 
     private static (DateTimeOffset? MaterialsUtc, DateTimeOffset? GradesUtc) ValidateDeadlines(
-        string? materialsInput,
-        string? gradesInput,
+        DateTime? materialsLocal,
+        DateTime? gradesLocal,
         Dictionary<string, string> fieldErrors)
     {
         DateTimeOffset? materialsUtc = null;
         DateTimeOffset? gradesUtc = null;
 
-        // walidacja terminu granicznego materialow projektowych
-        if (string.IsNullOrWhiteSpace(materialsInput))
+        if (!materialsLocal.HasValue)
         {
             fieldErrors[nameof(ZpiEditionUpdateDto.MaterialsDeadline)] = EditionErrorKeys.MATERIALS_DEADLINE_REQUIRED;
         }
-        else if (TryParsePolandDateTimeToUtc(materialsInput, out var parsedMaterials))
+        else if (TryConvertPolandLocalToUtc(materialsLocal.Value, out var parsedMaterials))
         {
             materialsUtc = parsedMaterials;
         }
@@ -191,12 +178,11 @@ public class ZpiEditionService : IZpiEditionService
             fieldErrors[nameof(ZpiEditionUpdateDto.MaterialsDeadline)] = EditionErrorKeys.INVALID_DATE_FORMAT;
         }
 
-        // walidacja terminu granicznego ocen
-        if (string.IsNullOrWhiteSpace(gradesInput))
+        if (!gradesLocal.HasValue)
         {
             fieldErrors[nameof(ZpiEditionUpdateDto.GradesDeadline)] = EditionErrorKeys.GRADES_DEADLINE_REQUIRED;
         }
-        else if (TryParsePolandDateTimeToUtc(gradesInput, out var parsedGrades))
+        else if (TryConvertPolandLocalToUtc(gradesLocal.Value, out var parsedGrades))
         {
             gradesUtc = parsedGrades;
         }
@@ -205,7 +191,6 @@ public class ZpiEditionService : IZpiEditionService
             fieldErrors[nameof(ZpiEditionUpdateDto.GradesDeadline)] = EditionErrorKeys.INVALID_DATE_FORMAT;
         }
 
-        // Reguła biznesowa z diagramu terminGranicznyOcen > terminGranicznyMaterialow
         if (materialsUtc.HasValue && gradesUtc.HasValue && gradesUtc.Value <= materialsUtc.Value)
         {
             fieldErrors[nameof(ZpiEditionUpdateDto.GradesDeadline)] = EditionErrorKeys.GRADES_MUST_BE_AFTER_MATERIALS;
@@ -214,22 +199,11 @@ public class ZpiEditionService : IZpiEditionService
         return (materialsUtc, gradesUtc);
     }
 
-    private static bool TryParsePolandDateTimeToUtc(string input, out DateTimeOffset utcResult)
+    private static bool TryConvertPolandLocalToUtc(DateTime localDateTime, out DateTimeOffset utcResult)
     {
         utcResult = default;
-        var trimmed = input.Trim();
-
-        if (!DateTime.TryParseExact(
-                trimmed,
-                AcceptedDateFormats,
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out var localDateTime))
-        {
-            return false;
-        }
-
         var unspecified = DateTime.SpecifyKind(localDateTime, DateTimeKind.Unspecified);
+
         if (PolandTimeZone.IsInvalidTime(unspecified))
         {
             return false;
@@ -240,10 +214,8 @@ public class ZpiEditionService : IZpiEditionService
         return true;
     }
 
-    private static bool IsEditable(ZpiEdition edition, DateTimeOffset nowUtc)
-    {
-        return edition.GradesDeadline >= nowUtc;
-    }
+    private static bool IsEditable(ZpiEdition edition, DateTimeOffset nowUtc) =>
+        edition.GradesDeadline >= nowUtc;
 
     private static ZpiEditionViewDto MapToViewDto(ZpiEdition edition, DateTimeOffset nowUtc) => new()
     {

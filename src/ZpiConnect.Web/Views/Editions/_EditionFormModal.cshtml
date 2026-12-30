@@ -1,0 +1,127 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ZpiConnect.Web.Models.Editions.EditionFormModalViewModel
+@{
+    var title = Model.IsEditMode
+        ? string.Format(Localizer["Editions_ModalEditTitle"].Value, Model.AcademicYear)
+        : Localizer["Editions_ModalCreateTitle"].Value;
+
+    Model.FieldErrors.TryGetValue("AcademicYear", out var academicYearError);
+    Model.FieldErrors.TryGetValue("MaterialsDeadline", out var materialsError);
+    Model.FieldErrors.TryGetValue("GradesDeadline", out var gradesError);
+}
+
+<div class="m3-modal-backdrop">
+    <div class="m3-modal" role="dialog" aria-modal="true" aria-labelledby="edition-modal-title">
+        <header class="m3-modal__header">
+            <h2 id="edition-modal-title" class="m3-modal__title">@title</h2>
+            <a asp-action="Index" class="m3-icon-btn" aria-label="@Localizer["Editions_BtnClose"]">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </a>
+        </header>
+
+        <form asp-action="@(Model.IsEditMode ? "Edit" : "Create")" method="post" novalidate>
+            @if (Model.IsEditMode)
+            {
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="academicYearDisplay" value="@Model.AcademicYear" />
+            }
+
+            <div class="m3-modal__body">
+                <div class="field @(academicYearError is not null ? "field--error" : "")">
+                    <label for="edition-academic-year" class="field__label">
+                        @Localizer["Editions_FieldAcademicYear"]
+                        @if (!Model.IsEditMode)
+                        {
+                            <span class="field__required" aria-hidden="true">*</span>
+                        }
+                    </label>
+                    <input id="edition-academic-year"
+                           name="AcademicYear"
+                           type="text"
+                           class="field__input tabular-nums"
+                           value="@Model.AcademicYear"
+                           placeholder="2027/2028"
+                           readonly="@(Model.IsEditMode ? "readonly" : null)"
+                           aria-readonly="@(Model.IsEditMode ? "true" : null)"
+                           aria-invalid="@(academicYearError is not null ? "true" : "false")"
+                           aria-describedby="edition-academic-year-msg" />
+                    <div id="edition-academic-year-msg" class="field__message">
+                        @if (academicYearError is not null)
+                        {
+                            <span class="field__error-inline" role="alert">
+                                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                                <span>@academicYearError</span>
+                            </span>
+                        }
+                        else if (!Model.IsEditMode)
+                        {
+                            <span class="field__support">@Localizer["Editions_HelpAcademicYear"]</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="field @(materialsError is not null ? "field--error" : "")">
+                    <label for="edition-materials-deadline" class="field__label">
+                        @Localizer["Editions_FieldMaterialsDeadline"]
+                        <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <input id="edition-materials-deadline"
+                           name="MaterialsDeadline"
+                           type="datetime-local"
+                           class="field__input tabular-nums"
+                           value="@(Model.MaterialsDeadline?.ToString("yyyy-MM-ddTHH:mm"))"
+                           aria-invalid="@(materialsError is not null ? "true" : "false")"
+                           aria-describedby="edition-materials-msg" />
+                    <div id="edition-materials-msg" class="field__message">
+                        @if (materialsError is not null)
+                        {
+                            <span class="field__error-inline" role="alert">
+                                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                                <span>@materialsError</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="field__support">@Localizer["Editions_HelpDateFormat"]</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="field @(gradesError is not null ? "field--error" : "")">
+                    <label for="edition-grades-deadline" class="field__label">
+                        @Localizer["Editions_FieldGradesDeadline"]
+                        <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <input id="edition-grades-deadline"
+                           name="GradesDeadline"
+                           type="datetime-local"
+                           class="field__input tabular-nums"
+                           value="@(Model.GradesDeadline?.ToString("yyyy-MM-ddTHH:mm"))"
+                           aria-invalid="@(gradesError is not null ? "true" : "false")"
+                           aria-describedby="edition-grades-msg" />
+                    <div id="edition-grades-msg" class="field__message">
+                        @if (gradesError is not null)
+                        {
+                            <span class="field__error-inline" role="alert">
+                                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                                <span>@gradesError</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="field__support">@Localizer["Editions_HelpGradesAfterMaterials"]</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <footer class="m3-modal__footer">
+                <a asp-action="Index" class="m3-btn m3-btn--outlined">@Localizer["Editions_BtnCancel"]</a>
+                <button type="submit" class="m3-btn m3-btn--filled">
+                    <span class="material-symbols-outlined" aria-hidden="true">check</span>
+                    <span>@(Model.IsEditMode ? Localizer["Editions_BtnSaveChanges"] : Localizer["Editions_BtnCreate"])</span>
+                </button>
+            </footer>
+        </form>
+    </div>
+</div>

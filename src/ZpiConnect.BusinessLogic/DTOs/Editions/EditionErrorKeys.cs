@@ -11,6 +11,8 @@ public static class EditionErrorKeys
     public const string ACADEMIC_YEAR_TOO_LONG = "Editions_Err_AcademicYearTooLong";
     /// <summary>Edycja o podanym roku akademickim już istnieje.</summary>
     public const string ACADEMIC_YEAR_DUPLICATE = "Editions_Err_AcademicYearDuplicate";
+    /// <summary>Rok akademicki nie ma poprawnego formatu RRRR/(RRRR+1), np. 2026/2027.</summary>
+    public const string ACADEMIC_YEAR_INVALID_FORMAT = "Editions_Err_AcademicYearInvalidFormat";
     /// <summary>Pole terminu granicznego materiałów jest puste.</summary>
     public const string MATERIALS_DEADLINE_REQUIRED = "Editions_Err_MaterialsDeadlineRequired";
     /// <summary>Pole terminu granicznego ocen jest puste.</summary>
