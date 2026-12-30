@@ -90,4 +90,37 @@
     <data name="Error_CodeLabel" xml:space="preserve"><value>HTTP {0}</value></data>
     <data name="Error_ForbiddenTitle" xml:space="preserve"><value>Brak uprawnień</value></data>
     <data name="Error_ForbiddenMessage" xml:space="preserve"><value>Twoja aktualna rola nie posiada dostępu do tego widoku.</value></data>
+    <data name="Editions_Subtitle" xml:space="preserve"><value>Prezentacja listy zarejestrowanych edycji akademickich oraz konfiguracja terminów.</value></data>
+    <data name="Editions_AddNew" xml:space="preserve"><value>Dodaj nową edycję</value></data>
+    <data name="Editions_TableHeading" xml:space="preserve"><value>Dane edycji ZPI</value></data>
+    <data name="Editions_ColAcademicYear" xml:space="preserve"><value>Rok akademicki</value></data>
+    <data name="Editions_ColMaterialsDeadline" xml:space="preserve"><value>Termin graniczny materiałów</value></data>
+    <data name="Editions_ColGradesDeadline" xml:space="preserve"><value>Termin graniczny ocen</value></data>
+    <data name="Editions_Edit" xml:space="preserve"><value>Edytuj</value></data>
+    <data name="Editions_ArchivedLabel" xml:space="preserve"><value>Edycja archiwalna — tylko do odczytu</value></data>
+    <data name="Editions_EmptyTitle" xml:space="preserve"><value>Brak zarejestrowanych edycji ZPI</value></data>
+    <data name="Editions_EmptyMessage" xml:space="preserve"><value>Dodaj pierwszą edycję, aby rozpocząć konfigurację terminów.</value></data>
+    <data name="Editions_ModalCreateTitle" xml:space="preserve"><value>Dodaj nową edycję ZPI</value></data>
+    <data name="Editions_ModalEditTitle" xml:space="preserve"><value>Edycja ZPI: {0}</value></data>
+    <data name="Editions_FieldAcademicYear" xml:space="preserve"><value>Rok akademicki</value></data>
+    <data name="Editions_FieldMaterialsDeadline" xml:space="preserve"><value>Termin graniczny materiałów</value></data>
+    <data name="Editions_FieldGradesDeadline" xml:space="preserve"><value>Termin graniczny ocen</value></data>
+    <data name="Editions_HelpAcademicYear" xml:space="preserve"><value>Format: RRRR/RRRR</value></data>
+    <data name="Editions_HelpDateFormat" xml:space="preserve"><value>Format: RRRR-MM-DD GG:MM</value></data>
+    <data name="Editions_HelpGradesAfterMaterials" xml:space="preserve"><value>Musi być późniejszy niż termin graniczny materiałów.</value></data>
+    <data name="Editions_BtnCancel" xml:space="preserve"><value>Anuluj</value></data>
+    <data name="Editions_BtnCreate" xml:space="preserve"><value>Utwórz edycję</value></data>
+    <data name="Editions_BtnSaveChanges" xml:space="preserve"><value>Zapisz zmiany</value></data>
+    <data name="Editions_BtnClose" xml:space="preserve"><value>Zamknij okno</value></data>
+    <data name="Editions_SavedSuccess" xml:space="preserve"><value>Edycja ZPI {0} została pomyślnie zapisana.</value></data>
+    <data name="Editions_Err_AcademicYearRequired" xml:space="preserve"><value>Pole roku akademickiego jest wymagane.</value></data>
+    <data name="Editions_Err_AcademicYearTooLong" xml:space="preserve"><value>Rok akademicki może mieć maksymalnie 32 znaki.</value></data>
+    <data name="Editions_Err_AcademicYearDuplicate" xml:space="preserve"><value>Edycja o takim roku akademickim już istnieje.</value></data>
+    <data name="Editions_Err_MaterialsDeadlineRequired" xml:space="preserve"><value>Podaj termin graniczny materiałów.</value></data>
+    <data name="Editions_Err_GradesDeadlineRequired" xml:space="preserve"><value>Podaj termin graniczny ocen.</value></data>
+    <data name="Editions_Err_InvalidDateFormat" xml:space="preserve"><value>Nieprawidłowy format. Użyj np. RRRR-MM-DD GG:MM.</value></data>
+    <data name="Editions_Err_GradesMustBeAfterMaterials" xml:space="preserve"><value>Musi być późniejszy niż termin graniczny materiałów.</value></data>
+    <data name="Editions_Err_NotFound" xml:space="preserve"><value>Nie znaleziono wybranej edycji ZPI.</value></data>
+    <data name="Editions_Err_ArchivedReadOnly" xml:space="preserve"><value>Edycja archiwalna jest tylko do odczytu.</value></data>
+    <data name="Editions_Err_AcademicYearInvalidFormat" xml:space="preserve"><value>Użyj formatu RRRR/RRRR (drugi rok musi być kolejnym po pierwszym, np. 2027/2028).</value></data>
 </root>

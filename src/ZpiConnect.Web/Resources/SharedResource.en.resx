@@ -90,4 +90,37 @@
     <data name="Error_CodeLabel" xml:space="preserve"><value>HTTP {0}</value></data>
     <data name="Error_ForbiddenTitle" xml:space="preserve"><value>Access denied</value></data>
     <data name="Error_ForbiddenMessage" xml:space="preserve"><value>Your current role does not have access to this view.</value></data>
+    <data name="Editions_Subtitle" xml:space="preserve"><value>Registered academic editions overview and deadline configuration.</value></data>
+    <data name="Editions_AddNew" xml:space="preserve"><value>Add new edition</value></data>
+    <data name="Editions_TableHeading" xml:space="preserve"><value>ZPI edition data</value></data>
+    <data name="Editions_ColAcademicYear" xml:space="preserve"><value>Academic year</value></data>
+    <data name="Editions_ColMaterialsDeadline" xml:space="preserve"><value>Materials deadline</value></data>
+    <data name="Editions_ColGradesDeadline" xml:space="preserve"><value>Grades deadline</value></data>
+    <data name="Editions_Edit" xml:space="preserve"><value>Edit</value></data>
+    <data name="Editions_ArchivedLabel" xml:space="preserve"><value>Archived edition — read-only</value></data>
+    <data name="Editions_EmptyTitle" xml:space="preserve"><value>No ZPI editions registered</value></data>
+    <data name="Editions_EmptyMessage" xml:space="preserve"><value>Add the first edition to start configuring deadlines.</value></data>
+    <data name="Editions_ModalCreateTitle" xml:space="preserve"><value>Add new ZPI edition</value></data>
+    <data name="Editions_ModalEditTitle" xml:space="preserve"><value>ZPI Edition: {0}</value></data>
+    <data name="Editions_FieldAcademicYear" xml:space="preserve"><value>Academic year</value></data>
+    <data name="Editions_FieldMaterialsDeadline" xml:space="preserve"><value>Materials deadline</value></data>
+    <data name="Editions_FieldGradesDeadline" xml:space="preserve"><value>Grades deadline</value></data>
+    <data name="Editions_HelpAcademicYear" xml:space="preserve"><value>Format: YYYY/YYYY</value></data>
+    <data name="Editions_HelpDateFormat" xml:space="preserve"><value>Format: YYYY-MM-DD HH:MM</value></data>
+    <data name="Editions_HelpGradesAfterMaterials" xml:space="preserve"><value>Must be later than the materials deadline.</value></data>
+    <data name="Editions_BtnCancel" xml:space="preserve"><value>Cancel</value></data>
+    <data name="Editions_BtnCreate" xml:space="preserve"><value>Create edition</value></data>
+    <data name="Editions_BtnSaveChanges" xml:space="preserve"><value>Save changes</value></data>
+    <data name="Editions_BtnClose" xml:space="preserve"><value>Close dialog</value></data>
+    <data name="Editions_SavedSuccess" xml:space="preserve"><value>ZPI edition {0} has been saved successfully.</value></data>
+    <data name="Editions_Err_AcademicYearRequired" xml:space="preserve"><value>Academic year is required.</value></data>
+    <data name="Editions_Err_AcademicYearTooLong" xml:space="preserve"><value>Academic year can be at most 32 characters long.</value></data>
+    <data name="Editions_Err_AcademicYearDuplicate" xml:space="preserve"><value>An edition for this academic year already exists.</value></data>
+    <data name="Editions_Err_MaterialsDeadlineRequired" xml:space="preserve"><value>Enter the materials deadline.</value></data>
+    <data name="Editions_Err_GradesDeadlineRequired" xml:space="preserve"><value>Enter the grades deadline.</value></data>
+    <data name="Editions_Err_InvalidDateFormat" xml:space="preserve"><value>Invalid format. Use e.g. YYYY-MM-DD HH:MM.</value></data>
+    <data name="Editions_Err_GradesMustBeAfterMaterials" xml:space="preserve"><value>Must be later than the materials deadline.</value></data>
+    <data name="Editions_Err_NotFound" xml:space="preserve"><value>The selected ZPI edition was not found.</value></data>
+    <data name="Editions_Err_ArchivedReadOnly" xml:space="preserve"><value>Archived editions are read-only.</value></data>
+    <data name="Editions_Err_AcademicYearInvalidFormat" xml:space="preserve"><value>Use YYYY/YYYY format (the second year must follow the first, e.g. 2027/2028).</value></data>
 </root>

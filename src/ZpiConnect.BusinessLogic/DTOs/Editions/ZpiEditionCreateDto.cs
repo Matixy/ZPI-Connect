@@ -14,10 +14,10 @@ public class ZpiEditionCreateDto
     /// <summary>
     /// Termin graniczny materiałów w lokalnym polskim czasie
     /// </summary>
-    public string? MaterialsDeadline { get; init; }
+    public DateTime? MaterialsDeadline { get; init; }
 
     /// <summary>
     /// Termin graniczny ocen w lokalnym polskim czasie
     /// </summary>
-    public string? GradesDeadline { get; init; }
+    public DateTime? GradesDeadline { get; init; }
 }
