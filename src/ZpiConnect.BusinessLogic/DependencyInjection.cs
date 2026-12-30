@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using ZpiConnect.BusinessLogic.Services;
 using ZpiConnect.BusinessLogic.Services.Interfaces;
 using ZpiConnect.BusinessLogic.Services.Strategies;
@@ -28,6 +29,9 @@ public static class DependencyInjection
         services.AddScoped<IDashboardService, DashboardService>();
 
         services.AddSingleton<ISummaryPdfGenerator, SummaryPdfGeneratorService>();
+
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<IZpiEditionService, ZpiEditionService>();
 
         return services;
     }
