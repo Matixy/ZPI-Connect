@@ -12,13 +12,26 @@ ViewData["Title"] = isForbidden ? Localizer["Error_ForbiddenTitle"].Value : Loca
         <span class="material-symbols-outlined" aria-hidden="true">@(isForbidden ? "lock" : "explore_off")</span>
         <h1 class="error-card__title">@(isForbidden ? Localizer["Error_ForbiddenTitle"] : Localizer["Error_NotFoundTitle"])</h1>
         <p class="error-card__message">@(isForbidden ? Localizer["Error_ForbiddenMessage"] : Localizer["Error_NotFoundMessage"])</p>
+        @{
+        var returnUrl = ViewData["ReturnUrl"] as string;
+        }
         <div class="pt-2">
+            @if (!string.IsNullOrWhiteSpace(returnUrl))
+            {
+            <a href="@returnUrl" class="m3-btn m3-btn--filled">
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                <span>@Localizer["Common_Back"]</span>
+            </a>
+            }
+            else
+            {
             <a asp-controller="@(hasSession ? "Home" : "Auth")"
                asp-action="@(hasSession ? "Index" : "MockLogin")"
                class="m3-btn m3-btn--filled">
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
                 <span>@Localizer["Common_Back"]</span>
             </a>
+            }
         </div>
     </article>
 </div>

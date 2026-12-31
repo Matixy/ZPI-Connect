@@ -123,4 +123,23 @@
     <data name="Editions_Err_NotFound" xml:space="preserve"><value>Nie znaleziono wybranej edycji ZPI.</value></data>
     <data name="Editions_Err_ArchivedReadOnly" xml:space="preserve"><value>Edycja archiwalna jest tylko do odczytu.</value></data>
     <data name="Editions_Err_AcademicYearInvalidFormat" xml:space="preserve"><value>Użyj formatu RRRR/RRRR (drugi rok musi być kolejnym po pierwszym, np. 2027/2028).</value></data>
+    <data name="Schedule_HeadingWithEdition" xml:space="preserve"><value>Harmonogram wydarzenia - Edycja {0}</value></data>
+    <data name="Schedule_HeadingEmpty" xml:space="preserve"><value>Harmonogram wydarzenia</value></data>
+    <data name="Schedule_Subtitle" xml:space="preserve"><value>Plan logistyczny pokazów finałowych ZPI-Day.</value></data>
+    <data name="Schedule_BtnChangeEdition" xml:space="preserve"><value>Zmień edycję</value></data>
+    <data name="Schedule_BtnEditSchedule" xml:space="preserve"><value>Edytuj harmonogram</value></data>
+    <data name="Schedule_TableHeading" xml:space="preserve"><value>Terminy</value></data>
+    <data name="Schedule_ColTime" xml:space="preserve"><value>Termin pokazu</value></data>
+    <data name="Schedule_ColRoom" xml:space="preserve"><value>Sala</value></data>
+    <data name="Schedule_ColTeam" xml:space="preserve"><value>Zespół</value></data>
+    <data name="Schedule_ColTopic" xml:space="preserve"><value>Temat projektu</value></data>
+    <data name="Schedule_ColJury" xml:space="preserve"><value>Komisja oceniająca</value></data>
+    <data name="Schedule_EmptyMessage" xml:space="preserve"><value>Brak dostępnych terminów pokazów</value></data>
+    <data name="Schedule_ModalTitle" xml:space="preserve"><value>Wybierz edycję wyświetlanego harmonogramu</value></data>
+    <data name="Schedule_FieldEdition" xml:space="preserve"><value>Edycja ZPI</value></data>
+    <data name="Schedule_BtnCancel" xml:space="preserve"><value>Anuluj</value></data>
+    <data name="Schedule_BtnSelect" xml:space="preserve"><value>Wybierz</value></data>
+    <data name="Schedule_BtnClose" xml:space="preserve"><value>Zamknij okno</value></data>
+    <data name="Schedule_Err_AccessDenied" xml:space="preserve"><value>Twoja rola nie posiada dostępu do harmonogramu.</value></data>
+    <data name="Schedule_Err_EditionNotFound" xml:space="preserve"><value>Nie znaleziono wybranej edycji ZPI.</value></data>
 </root>

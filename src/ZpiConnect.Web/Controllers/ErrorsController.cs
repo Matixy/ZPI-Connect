@@ -11,13 +11,17 @@ public class ErrorsController : Controller
     /// <summary>
     /// Wyświetla stronę 404 dla zasobu lub funkcji poza zakresem prototypu.
     /// </summary>
+    /// <param name="returnUrl">Opcjonalny lokalny adres powrotu.</param>
     [HttpGet]
-    public IActionResult NotFound()
+    public new IActionResult NotFound(string? returnUrl = null)
     {
         Response.StatusCode = StatusCodes.Status404NotFound;
         ViewData["ErrorCode"] = StatusCodes.Status404NotFound;
         ViewData["IsForbidden"] = false;
         ViewData["HasSession"] = HttpContext.Session.GetUserSession() is not null;
+        ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+            ? returnUrl
+            : null;
         return View("NotFound");
     }
 

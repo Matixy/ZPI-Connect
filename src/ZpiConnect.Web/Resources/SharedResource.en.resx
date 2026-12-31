@@ -123,4 +123,23 @@
     <data name="Editions_Err_NotFound" xml:space="preserve"><value>The selected ZPI edition was not found.</value></data>
     <data name="Editions_Err_ArchivedReadOnly" xml:space="preserve"><value>Archived editions are read-only.</value></data>
     <data name="Editions_Err_AcademicYearInvalidFormat" xml:space="preserve"><value>Use YYYY/YYYY format (the second year must follow the first, e.g. 2027/2028).</value></data>
+    <data name="Schedule_HeadingWithEdition" xml:space="preserve"><value>Event schedule — Edition {0}</value></data>
+    <data name="Schedule_HeadingEmpty" xml:space="preserve"><value>Event schedule</value></data>
+    <data name="Schedule_Subtitle" xml:space="preserve"><value>Logistics plan for ZPI-Day final presentations.</value></data>
+    <data name="Schedule_BtnChangeEdition" xml:space="preserve"><value>Change edition</value></data>
+    <data name="Schedule_BtnEditSchedule" xml:space="preserve"><value>Edit schedule</value></data>
+    <data name="Schedule_TableHeading" xml:space="preserve"><value>Slots</value></data>
+    <data name="Schedule_ColTime" xml:space="preserve"><value>Time slot</value></data>
+    <data name="Schedule_ColRoom" xml:space="preserve"><value>Room</value></data>
+    <data name="Schedule_ColTeam" xml:space="preserve"><value>Team</value></data>
+    <data name="Schedule_ColTopic" xml:space="preserve"><value>Project topic</value></data>
+    <data name="Schedule_ColJury" xml:space="preserve"><value>Evaluation committee</value></data>
+    <data name="Schedule_EmptyMessage" xml:space="preserve"><value>No presentation slots available</value></data>
+    <data name="Schedule_ModalTitle" xml:space="preserve"><value>Select schedule edition</value></data>
+    <data name="Schedule_FieldEdition" xml:space="preserve"><value>ZPI Edition</value></data>
+    <data name="Schedule_BtnCancel" xml:space="preserve"><value>Cancel</value></data>
+    <data name="Schedule_BtnSelect" xml:space="preserve"><value>Select</value></data>
+    <data name="Schedule_BtnClose" xml:space="preserve"><value>Close dialog</value></data>
+    <data name="Schedule_Err_AccessDenied" xml:space="preserve"><value>Your role does not have access to the schedule.</value></data>
+    <data name="Schedule_Err_EditionNotFound" xml:space="preserve"><value>The selected ZPI edition was not found.</value></data>
 </root>
