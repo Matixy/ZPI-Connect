@@ -33,6 +33,11 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IZpiEditionService, ZpiEditionService>();
 
+        services.AddScoped<IScheduleAccessStrategy, OrganizerScheduleStrategy>();
+        services.AddScoped<IScheduleAccessStrategy, CommissionScheduleStrategy>();
+        services.AddScoped<IScheduleAccessStrategy, TeamMemberScheduleStrategy>();
+        services.AddScoped<IScheduleService, ScheduleService>();
+
         return services;
     }
 
