@@ -142,4 +142,6 @@
     <data name="Schedule_BtnClose" xml:space="preserve"><value>Zamknij okno</value></data>
     <data name="Schedule_Err_AccessDenied" xml:space="preserve"><value>Twoja rola nie posiada dostępu do harmonogramu.</value></data>
     <data name="Schedule_Err_EditionNotFound" xml:space="preserve"><value>Nie znaleziono wybranej edycji ZPI.</value></data>
+    <data name="Card_Schedule_NextPresentation" xml:space="preserve"><value>Następna prezentacja: {0}, {1}</value></data>
+    <data name="Card_Schedule_NextPresentationNone" xml:space="preserve"><value>Następna prezentacja: Brak</value></data>
 </root>

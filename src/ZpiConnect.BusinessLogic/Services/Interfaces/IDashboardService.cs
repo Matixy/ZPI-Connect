@@ -8,8 +8,9 @@ namespace ZpiConnect.BusinessLogic.Services.Interfaces;
 public interface IDashboardService
 {
     /// <summary>
-    /// Pobiera skrócone informacje o aktualnie aktywnej edycji ZPI.
+    /// Pobiera informacje o aktywnej edycji ZPI oraz — dla studentów i komisji — najbliższym terminie pokazu.
     /// </summary>
-    /// <returns>Podsumowanie aktywnej edycji lub null, jeśli w bazie nie ma żadnej edycji.</returns>
-    Task<ActiveEditionSummaryDto?> GetActiveEditionSummaryAsync();
+    /// <param name="user">Kontekst zalogowanego użytkownika.</param>
+    /// <returns>Podsumowanie kontekstowe dla Pulpitu.</returns>
+    Task<ActiveEditionSummaryDto> GetDashboardSummaryAsync(UserContextDto user);
 }

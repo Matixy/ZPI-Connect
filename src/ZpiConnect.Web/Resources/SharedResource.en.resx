@@ -142,4 +142,6 @@
     <data name="Schedule_BtnClose" xml:space="preserve"><value>Close dialog</value></data>
     <data name="Schedule_Err_AccessDenied" xml:space="preserve"><value>Your role does not have access to the schedule.</value></data>
     <data name="Schedule_Err_EditionNotFound" xml:space="preserve"><value>The selected ZPI edition was not found.</value></data>
+    <data name="Card_Schedule_NextPresentation" xml:space="preserve"><value>Next presentation: {0}, {1}</value></data>
+    <data name="Card_Schedule_NextPresentationNone" xml:space="preserve"><value>Next presentation: None</value></data>
 </root>

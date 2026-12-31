@@ -24,9 +24,13 @@
             <article class="m3-card h-100">
                 <div class="d-flex flex-column gap-2">
                     <h2 class="m3-card__title">@Localizer[card.TitleKey]</h2>
-                    @if (!string.IsNullOrWhiteSpace(card.DescriptionKey))
+                    @if (!string.IsNullOrWhiteSpace(card.DynamicDescription))
                     {
-                        <p class="m3-card__desc">@Localizer[card.DescriptionKey]</p>
+                    <p class="m3-card__desc tabular-nums">@card.DynamicDescription</p>
+                    }
+                    else if (!string.IsNullOrWhiteSpace(card.DescriptionKey))
+                    {
+                    <p class="m3-card__desc">@Localizer[card.DescriptionKey]</p>
                     }
                 </div>
                 <footer class="m3-card__footer">
