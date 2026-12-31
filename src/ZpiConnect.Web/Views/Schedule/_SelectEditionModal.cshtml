@@ -1,0 +1,42 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ZpiConnect.Web.Models.Schedule.SelectEditionModalViewModel
+
+<div class="m3-modal-backdrop">
+    <div class="m3-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-edition-modal-title">
+        <header class="m3-modal__header">
+            <h2 id="schedule-edition-modal-title" class="m3-modal__title">@Localizer["Schedule_ModalTitle"]</h2>
+            <a asp-action="Index"
+               asp-route-editionId="@Model.SelectedEditionId"
+               class="m3-icon-btn"
+               aria-label="@Localizer["Schedule_BtnClose"]">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </a>
+        </header>
+
+        <form asp-action="Index" method="get">
+            <div class="m3-modal__body">
+                <div class="field">
+                    <label for="schedule-edition-select" class="field__label">@Localizer["Schedule_FieldEdition"]</label>
+                    <select id="schedule-edition-select" name="editionId" class="field__input tabular-nums">
+                        @foreach (var edition in Model.AvailableEditions)
+                        {
+                            <option value="@edition.Id" selected="@(edition.Id == Model.SelectedEditionId ? "selected" : null)">
+                                @edition.AcademicYear
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <footer class="m3-modal__footer">
+                <a asp-action="Index"
+                   asp-route-editionId="@Model.SelectedEditionId"
+                   class="m3-btn m3-btn--outlined">@Localizer["Schedule_BtnCancel"]</a>
+                <button type="submit" class="m3-btn m3-btn--filled">
+                    <span class="material-symbols-outlined" aria-hidden="true">check</span>
+                    <span>@Localizer["Schedule_BtnSelect"]</span>
+                </button>
+            </footer>
+        </form>
+    </div>
+</div>

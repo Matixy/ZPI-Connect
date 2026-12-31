@@ -1,0 +1,108 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ZpiConnect.Web.Models.Schedule.ScheduleIndexViewModel
+@{
+    ViewData["Title"] = Localizer["Nav_Schedule"].Value;
+    var heading = Model.SelectedEdition is not null
+        ? string.Format(Localizer["Schedule_HeadingWithEdition"].Value, Model.SelectedEdition.AcademicYear)
+        : Localizer["Schedule_HeadingEmpty"].Value;
+    var returnToScheduleUrl = Model.SelectedEdition is not null
+        ? Url.Action("Index", "Schedule", new { editionId = Model.SelectedEdition.Id })
+        : Url.Action("Index", "Schedule");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div class="d-flex flex-column gap-1">
+        <h1 class="page-header__title">@heading</h1>
+        <p class="page-header__subtitle">@Localizer["Schedule_Subtitle"]</p>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        @if (Model.HasEditions)
+        {
+            <a asp-action="Index"
+               asp-route-editionId="@Model.SelectedEdition?.Id"
+               asp-route-selectEdition="true"
+               class="m3-btn @(Model.CanEditSchedule ? "m3-btn--outlined" : "m3-btn--filled") fw-semibold">
+                <span>@Localizer["Schedule_BtnChangeEdition"]</span>
+            </a>
+        }
+
+        @if (Model.CanEditSchedule)
+        {
+            <a asp-controller="Errors"
+               asp-action="NotFound"
+               asp-route-returnUrl="@returnToScheduleUrl"
+               class="m3-btn m3-btn--filled fw-semibold">
+                <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                <span>@Localizer["Schedule_BtnEditSchedule"]</span>
+            </a>
+        }
+    </div>
+</div>
+
+@if (Model.Slots.Count == 0)
+{
+    <section class="empty-state">
+        <h2 class="empty-state__title mb-0">@Localizer["Schedule_EmptyMessage"]</h2>
+    </section>
+}
+else
+{
+    <section class="data-table-wrap" aria-label="@Localizer["Schedule_TableHeading"]">
+        <div class="data-table-header">@Localizer["Schedule_TableHeading"]</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">@Localizer["Schedule_ColTime"]</th>
+                    <th scope="col">@Localizer["Schedule_ColRoom"]</th>
+                    @if (Model.ShowTeamAndTopicColumns)
+                    {
+                        <th scope="col">@Localizer["Schedule_ColTeam"]</th>
+                        <th scope="col">@Localizer["Schedule_ColTopic"]</th>
+                    }
+                    <th scope="col">@Localizer["Schedule_ColJury"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var slot in Model.Slots)
+                {
+                    var endFormat = slot.StartTime.Date == slot.EndTime.Date
+                        ? slot.EndTime.ToString("HH:mm")
+                        : slot.EndTime.ToString("yyyy-MM-dd HH:mm");
+
+                    <tr>
+                        <td class="fw-bold tabular-nums text-nowrap">
+                            @slot.StartTime.ToString("yyyy-MM-dd HH:mm")–@endFormat
+                        </td>
+                        <td class="tabular-nums text-nowrap">@slot.RoomDisplay</td>
+                        @if (Model.ShowTeamAndTopicColumns)
+                        {
+                            <td class="text-nowrap">@(slot.TeamName ?? "—")</td>
+                            <td>@(slot.ProjectTopic ?? "—")</td>
+                        }
+                        <td>
+                            @if (slot.JuryMembers.Count == 0)
+                            {
+                                <span>—</span>
+                            }
+                            else
+                            {
+                                <div class="d-flex flex-column gap-1">
+                                    @foreach (var member in slot.JuryMembers)
+                                    {
+                                        <span>@member</span>
+                                    }
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}
+
+@if (Model.SelectEditionModal is not null)
+{
+    <partial name="_SelectEditionModal" model="Model.SelectEditionModal" />
+}
