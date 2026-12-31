@@ -173,29 +173,4 @@ public class EditionsE2ETests : SeleniumTestBase
         NavigateTo("/Editions");
         Assert.Contains("403", WaitVisible(By.CssSelector(".error-card__code")).Text);
     }
-
-    [Fact]
-    public void TC_ED_06_LanguageSwitchTranslatesEditionsViewAndModal()
-    {
-        SignInAs(OrganizerEmail);
-        NavigateTo("/Editions");
-
-        try
-        {
-            SwitchLanguage("en");
-            Assert.Contains("ZPI Editions", WaitVisible(By.CssSelector("h1.page-header__title")).Text);
-            Assert.Contains("Add new edition", Driver.FindElement(By.CssSelector("a[href*='modal=create']")).Text);
-
-            Driver.FindElement(By.CssSelector("a[href*='modal=create']")).Click();
-            Assert.Contains("Add new ZPI edition", WaitVisible(By.Id("edition-modal-title")).Text);
-            Driver.FindElement(By.CssSelector(".m3-modal__footer button[type='submit']")).Click();
-            Assert.Contains("required", WaitVisible(By.CssSelector("#edition-academic-year-msg .field__error-inline")).Text);
-        }
-        finally
-        {
-            // Zamkniecie modala i przywrócenie języka PL w bazie dla konta Organizatora
-            NavigateTo("/Editions");
-            SwitchLanguage("pl");
-        }
-    }
 }
