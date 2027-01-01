@@ -25,6 +25,8 @@ public static class DependencyInjection
         services.AddScoped<IMaterialDownloadStrategy, ProjectFileDownloadStrategy>();
         services.AddScoped<IMaterialsService, MaterialsService>();
         services.AddScoped<IMaterialDownloadStrategy, SummaryPdfDownloadStrategy>();
+        services.AddScoped<IProjectSummaryService, ProjectSummaryService>();
+
         services.AddScoped<IMockAuthService, MockAuthService>();
         services.AddScoped<IDashboardService, DashboardService>();
 

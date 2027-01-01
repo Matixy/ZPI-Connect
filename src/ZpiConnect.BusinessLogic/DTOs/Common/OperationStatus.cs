@@ -12,5 +12,7 @@ public enum OperationStatus
     /// <summary>Użytkownik nie ma uprawnień do wykonania tej operacji.</summary>
     Forbidden,
     /// <summary>Przesłane dane nie przeszły walidacji.</summary>
-    ValidationFailed
+    ValidationFailed,
+    /// <summary>Przekroczono termin graniczny.</summary>
+    DeadlineExceeded
 }
